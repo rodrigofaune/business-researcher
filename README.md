@@ -36,71 +36,33 @@ The **Chilean Banking Intelligence Agent** is a specialized, production-ready AI
 
 ## 🏗️ System Architecture
 
-The system follows the ADK Gemini fullstack architecture with specialized Chilean banking intelligence capabilities, including an advanced webscraping agent:
+The agent follows an optimized two-phase workflow designed specifically for banking competitive intelligence:
 
 ```mermaid
 graph TB
-    subgraph "Frontend Layer"
-        User[🏦 Banco Internacional Analyst] --> UI[📱 React + Vite Frontend<br/>Banking Intelligence Interface]
+    BI[🏦 Banco Internacional Research Team] --> Frontend[💻 Research Frontend]
+    Frontend --> API[🚀 ADK API Server]
+
+    subgraph "Chilean Banking Intelligence Pipeline"
+        API --> Planner[📋 Banking Plan Generator]
+        Planner --> Pipeline[🔄 Optimized Research Pipeline]
+
+        Pipeline --> SectionRes[🔍 Section Researcher]
+        SectionRes --> Evaluator[📊 Banking Research Evaluator]
+
+        Evaluator --> WebScraper[🕷️ Advanced Web Scraper]
+        WebScraper --> SearchExec[🔎 Enhanced Search Executor]
+        SearchExec --> Reporter[📝 Report Composer]
     end
 
-    subgraph "API Layer"
-        UI --> API[🚀 FastAPI Server<br/>ADK Agent Runtime]
-    end
-
-    subgraph "Agent Layer - Multi-Agent Banking Intelligence Pipeline"
-        API --> RootAgent[🎯 Interactive Planner Agent<br/>Chilean Banking Specialist]
-        
-        RootAgent --> PlanGen[📋 Plan Generator<br/>Banking Research Plans]
-        
-        RootAgent --> Pipeline[🔄 Research Pipeline<br/>Sequential Agent]
-        
-        Pipeline --> SecPlanner[📊 Section Planner<br/>Report Structure]
-        Pipeline --> SecResearcher[🔍 Section Researcher<br/>Initial Banking Research]
-        
-        Pipeline --> LoopAgent[🔄 Iterative Refinement Loop<br/>Max 3 Iterations]
-        
-        LoopAgent --> Evaluator[� Research Evaluator<br/>Banking Intelligence QA]
-        LoopAgent --> EscalationCheck[⚡ Escalation Checker<br/>Loop Control]
-        LoopAgent --> WebScraper[🕷️ Advanced Web Scraper<br/>NEW: Chilean Banking Sites]
-        LoopAgent --> SearchExec[🔎 Enhanced Search Executor<br/>Follow-up Queries]
-        
-        Pipeline --> ReportComposer[📝 Report Composer<br/>Executive Banking Reports]
-    end
-
-    subgraph "AI/ML Layer"
-        PlanGen --> Gemini1[🤖 Gemini 2.5 Flash<br/>Planning & Research]
-        SecResearcher --> Gemini2[🤖 Gemini 2.5 Flash<br/>Content Generation]
-        Evaluator --> Gemini3[🤖 Gemini 2.5 Flash<br/>Quality Assessment]
-        WebScraper --> Gemini4[🤖 Gemini 2.5 Flash<br/>Webscraping Intelligence]
-        SearchExec --> Gemini5[🤖 Gemini 2.5 Flash<br/>Search Execution]
-        ReportComposer --> Gemini6[🤖 Gemini 2.5 Flash<br/>Report Generation]
-    end
-
-    subgraph "Data Sources & Tools"
-        SecResearcher --> GoogleSearch[🔍 Google Search API<br/>Web Intelligence]
-        WebScraper --> BankWebsites[🏦 Chilean Bank Websites<br/>BCI, Banco de Chile, Santander<br/>Banco Estado, Scotiabank, Itaú]
-        WebScraper --> RegSources[🏛️ Regulatory Sources<br/>CMF, Banco Central Chile]
+    subgraph "Chilean Financial Data Sources"
+        WebScraper --> BankSites[🏦 Chilean Bank Websites<br/>BCI, Banco de Chile, Santander]
+        WebScraper --> Regulatory[🏛️ Regulatory Sources<br/>CMF, Banco Central]
         WebScraper --> FinNews[📰 Financial News<br/>df.cl, pulso.cl, emol.com]
-        SearchExec --> GoogleSearch
+        SectionRes --> GeminiSearch[💎 Google Search API]
     end
 
-    subgraph "Storage & State Management"
-        API --> StateStore[� Agent State Management<br/>Research Plans, Findings,<br/>Sources, Citations]
-    end
-
-    subgraph "Output Layer"
-        ReportComposer --> FinalReport[📊 Competitive Intelligence Report<br/>Executive Ready with Citations]
-        FinalReport --> UI
-    end
-
-    classDef newAgent fill:#ff6b6b,stroke:#d63031,stroke-width:3px,color:#fff
-    classDef geminiModel fill:#4285f4,stroke:#1a73e8,stroke-width:2px,color:#fff
-    classDef dataSource fill:#00b894,stroke:#00a085,stroke-width:2px,color:#fff
-    
-    class WebScraper newAgent
-    class Gemini1,Gemini2,Gemini3,Gemini4,Gemini5,Gemini6 geminiModel
-    class BankWebsites,RegSources,FinNews,GoogleSearch dataSource
+    Reporter --> CompReport[📊 Competitive Intelligence Report]
 ```
 
 ## 🔄 Optimized Research Flow

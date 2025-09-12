@@ -13,9 +13,17 @@
 # limitations under the License.
 
 import os
+import warnings
 from dataclasses import dataclass
 
 import google.auth
+
+# Suppress common ADK experimental warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="pydantic._internal._fields")
+warnings.filterwarnings("ignore", category=UserWarning, module="google.adk.cli.fast_api")
+warnings.filterwarnings("ignore", category=UserWarning, module="google.adk.auth.credential_service.in_memory_credential_service")
+warnings.filterwarnings("ignore", message=".*Field name.*shadows an attribute.*")
+warnings.filterwarnings("ignore", message=".*EXPERIMENTAL.*")
 
 # To use AI Studio credentials:
 # 1. Create a .env file in the /app directory with:
@@ -44,7 +52,7 @@ class ResearchConfiguration:
     """
 
     critic_model: str = "gemini-2.5-flash"  # Changed from pro to reduce load
-    worker_model: str = "gemini-2.5-pro"
+    worker_model: str = "gemini-2.5-flash"
     max_search_iterations: int = 3  # Reduced from 5 to avoid overload
     webscraping_enabled: bool = True
     scraping_delay: float = 2.0
